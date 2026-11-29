@@ -1,0 +1,39 @@
+version: "v0.4"
+project:
+  name: "A Counterexample to the Gyarmati–Matolcsi–Ruzsa Conjecture"
+  description: "Lean 4 proofs of the cardinality and entropy counterexamples in the dihedral group and of the equivalence over all groups."
+  authors: ["Eonwoo Yoo (yooeonwoo)"]
+  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
+  license: "Apache-2.0"
+sources:
+  - title: "A Counterexample to the Gyarmati–Matolcsi–Ruzsa Conjecture"
+    authors: ["Chandra Nair", "Aref Namayandeh", "Zhaobang Zhu"]
+    id: "arXiv:2611.00156"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.00156"
+    relationship: "formalizes"
+classification:
+  msc2020: ["11B13", "94A17"]
+automation:
+  methods:
+    - method: autonomous
+      models: ["gpt-6.2-astra"]
+      framework: "Codex inside Orca"
+status:
+  scope: "Conjecture 1.1 at n = 4, every entry of Tables 1 and 2, Equation (3), and Proposition B.1 for every n ≥ 2."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+fidelity:
+  divergences: "The cardinality-to-entropy implication averages over exact marginal types of independent input tuples. A finite-block bound with logarithmic overhead replaces the separate compactness limits of Appendix B. Compactness and continuity establish attainment of the coupling optima."
+review:
+  status: "self-assessed"
+alignment:
+  namespace: "GmrNonabelian"
+  statements:
+    - {source: "Table 1 and Appendix A", lean: "table_one", module: "GmrNonabelian.Cardinality"}
+    - {source: "Conjecture 1.1", lean: "disproof_nonabelian_gmr", module: "GmrNonabelian.Cardinality"}
+    - {source: "Table 2", lean: "table_two", module: "GmrNonabelian.SquareEntropy"}
+    - {source: "Table 2 attaining couplings", lean: "table_two_witnesses", module: "GmrNonabelian.SquareEntropy"}
+    - {source: "Equation (3)", lean: "disproof_nonabelian_gmr_entropy", module: "GmrNonabelian.SquareEntropy"}
+    - {source: "Appendix B, Proposition B.1", lean: "cardinality_iff_entropy", module: "GmrNonabelian.CardToEntropy"}

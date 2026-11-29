@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GmrNonabelian.table_one",
+    "GmrNonabelian.counterexample_family",
+    "GmrNonabelian.disproof_nonabelian_gmr",
+    "GmrNonabelian.disproof_nonabelian_gmr_four",
+    "GmrNonabelian.table_two",
+    "GmrNonabelian.entropy_gap_exact",
+    "GmrNonabelian.disproof_nonabelian_gmr_entropy",
+    "GmrNonabelian.entropy_maxima_attained",
+    "GmrNonabelian.entropy_implies_cardinality",
+    "GmrNonabelian.table_two_witnesses",
+    "GmrNonabelian.cardinality_implies_entropy",
+    "GmrNonabelian.cardinality_iff_entropy"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
