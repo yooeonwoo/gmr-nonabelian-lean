@@ -1,39 +1,171 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
   name: "A Counterexample to the Gyarmati–Matolcsi–Ruzsa Conjecture"
-  description: "Lean 4 proofs of the cardinality and entropy counterexamples in the dihedral group and of the equivalence over all groups."
+  description: >-
+    Lean 4 formalization of Nair, Namayandeh, and Zhu (arXiv:2611.00156), disproving the
+    non-abelian Gyarmati–Matolcsi–Ruzsa conjecture via an explicit cardinality counterexample in
+    D_4^14, proving the exact cardinality formulas of Table 1 and Appendix A for all m >= 1,
+    proving the maximal-coupling entropy counterexample and all Table 2 maxima in D_4, and
+    establishing the full equivalence (Proposition B.1) between the cardinality and entropic
+    inequalities over all groups for every n >= 2.
   authors: ["Eonwoo Yoo (yooeonwoo)"]
   responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
   license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "cs.IT", "math.GR"]
+  msc2020: ["11B13", "94A17"]
+
 sources:
   - title: "A Counterexample to the Gyarmati–Matolcsi–Ruzsa Conjecture"
     authors: ["Chandra Nair", "Aref Namayandeh", "Zhaobang Zhu"]
-    id: "arXiv:2611.00156"
+    id: "arxiv:2611.00156"
     type: "paper"
     location: "https://arxiv.org/abs/2611.00156"
     relationship: "formalizes"
-classification:
-  msc2020: ["11B13", "94A17"]
-automation:
-  methods:
-    - method: autonomous
-      models: ["gpt-6.2-astra"]
-      framework: "Codex inside Orca"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
 status:
-  scope: "Conjecture 1.1 at n = 4, every entry of Tables 1 and 2, Equation (3), and Proposition B.1 for every n ≥ 2."
+  scope: >-
+    Conjecture 1.1 at n = 4 (cardinality disproof in D_4^14 and all D_4^m for m >= 14), every
+    entry of Tables 1 and 2, Equation (3) entropy disproof, attainment of coupling maxima, and
+    Proposition B.1 equivalence for every n >= 2.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "GmrNonabelian.table_one"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GmrNonabelian.counterexample_family"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GmrNonabelian.disproof_nonabelian_gmr"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GmrNonabelian.disproof_nonabelian_gmr_four"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GmrNonabelian.table_two"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GmrNonabelian.entropy_gap_exact"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GmrNonabelian.disproof_nonabelian_gmr_entropy"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GmrNonabelian.entropy_maxima_attained"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GmrNonabelian.entropy_implies_cardinality"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GmrNonabelian.table_two_witnesses"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GmrNonabelian.cardinality_implies_entropy"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "GmrNonabelian.cardinality_iff_entropy"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "Codex inside Orca"
+      tool_setup: "Lean 4.35.0-rc2, Mathlib v4.35.0-rc2, leanchecker, and Palomar Comparator (Lean, NanoDa, con-ron)."
+
 fidelity:
-  divergences: "The cardinality-to-entropy implication averages over exact marginal types of independent input tuples. A finite-block bound with logarithmic overhead replaces the separate compactness limits of Appendix B. Compactness and continuity establish attainment of the coupling optima."
+  divergences: >-
+    The cardinality-to-entropy implication averages over exact marginal types of independent
+    input tuples. A finite-block bound with logarithmic overhead replaces the separate
+    compactness limits of Appendix B. Compactness and continuity establish attainment of the
+    coupling optima.
+
 review:
   status: "self-assessed"
+  notes: "Verified mechanically by Lean 4, leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron kernels) with empty definition_names."
+
 alignment:
   namespace: "GmrNonabelian"
   statements:
-    - {source: "Table 1 and Appendix A", lean: "table_one", module: "GmrNonabelian.Cardinality"}
-    - {source: "Conjecture 1.1", lean: "disproof_nonabelian_gmr", module: "GmrNonabelian.Cardinality"}
-    - {source: "Table 2", lean: "table_two", module: "GmrNonabelian.SquareEntropy"}
-    - {source: "Table 2 attaining couplings", lean: "table_two_witnesses", module: "GmrNonabelian.SquareEntropy"}
-    - {source: "Equation (3)", lean: "disproof_nonabelian_gmr_entropy", module: "GmrNonabelian.SquareEntropy"}
-    - {source: "Appendix B, Proposition B.1", lean: "cardinality_iff_entropy", module: "GmrNonabelian.CardToEntropy"}
+    - source: "Table 1 and Appendix A"
+      lean: "GmrNonabelian.table_one"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 2, counterexample family (m >= 14)"
+      lean: "GmrNonabelian.counterexample_family"
+      module: "Solution"
+      status: "proved"
+    - source: "Conjecture 1.1 (disproof)"
+      lean: "GmrNonabelian.disproof_nonabelian_gmr"
+      module: "Solution"
+      status: "proved"
+    - source: "Conjecture 1.1 at n = 4 (explicit)"
+      lean: "GmrNonabelian.disproof_nonabelian_gmr_four"
+      module: "Solution"
+      status: "proved"
+    - source: "Table 2"
+      lean: "GmrNonabelian.table_two"
+      module: "Solution"
+      status: "proved"
+    - source: "Table 2 attaining couplings"
+      lean: "GmrNonabelian.table_two_witnesses"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 2, exact entropy gap h_2(eps) - 4*eps"
+      lean: "GmrNonabelian.entropy_gap_exact"
+      module: "Solution"
+      status: "proved"
+    - source: "Equation (3) entropy disproof"
+      lean: "GmrNonabelian.disproof_nonabelian_gmr_entropy"
+      module: "Solution"
+      status: "proved"
+    - source: "Appendix B, Proposition B.1 (attainment)"
+      lean: "GmrNonabelian.entropy_maxima_attained"
+      module: "Solution"
+      status: "proved"
+    - source: "Appendix B, Proposition B.1 ((ii) -> (i))"
+      lean: "GmrNonabelian.entropy_implies_cardinality"
+      module: "Solution"
+      status: "proved"
+    - source: "Appendix B, Proposition B.1 ((i) -> (ii))"
+      lean: "GmrNonabelian.cardinality_implies_entropy"
+      module: "Solution"
+      status: "proved"
+    - source: "Appendix B, Proposition B.1 (equivalence)"
+      lean: "GmrNonabelian.cardinality_iff_entropy"
+      module: "Solution"
+      status: "proved"
